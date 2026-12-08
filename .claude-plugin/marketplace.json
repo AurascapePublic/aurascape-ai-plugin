@@ -9,7 +9,7 @@
     {
       "name": "aurascape",
       "source": "./",
-      "description": "Ask about your organization's AI usage and AI security in Aurascape: risky AI apps, sensitive data exposure, enforcement actions, user activity, and Auri's findings with the policy rules that cover them."
+      "description": "Ask Aurascape about your organization's AI usage and risk: risky AI apps, sensitive data exposure, policy enforcement, user activity, and findings from Auri™ with the policy rules that cover them."
     }
   ]
 }

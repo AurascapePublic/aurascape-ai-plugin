@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aurascape",
   "version": "1.0.0",
-  "description": "Ask about your organization's AI usage and AI security in Aurascape: risky AI apps, sensitive data exposure, enforcement actions, user activity, and Auri's findings with the policy rules that cover them.",
+  "description": "Ask Aurascape about your organization's AI usage and risk: risky AI apps, sensitive data exposure, policy enforcement, user activity, and findings from Auri™ with the policy rules that cover them.",
   "author": {
     "name": "Aurascape",
     "url": "https://aurascape.ai"
@@ -21,15 +21,21 @@
     "com.openai": {
       "interface": {
         "displayName": "Aurascape",
-        "shortDescription": "AI security for your org",
-        "longDescription": "Aurascape secures how people and agents use AI across the enterprise. This plugin answers questions about your organization's AI activity from inside ChatGPT and Codex: which AI apps are riskiest, what sensitive data was sent to AI apps, what policies blocked or warned, and how one user or app is behaving. Every answer comes from your Aurascape organization, read as the signed-in user with that user's Aurascape role. The plugin only reads data; it never changes a policy or setting.",
+        "shortDescription": "Investigate AI usage and risk.",
+        "longDescription": "Aurascape, the AI security company, secures the AI applications and agents that enterprises use and build. This plugin brings Aurascape's view of your organization's AI activity into your AI assistant, so CISOs, security analysts and AI governance leads can investigate AI usage and risk in plain language.\n\nWith it, you can ask:\n• How AI is used across your organization: active users and apps, the riskiest of the most-used apps, and how their use is trending\n• What sensitive data was sent to AI apps, such as source code, credentials, and personal and financial data, and which apps and users were involved most\n• Which shared files expose sensitive data\n• What your Protection and Access policies blocked or warned on, and in which apps\n• Which users drive AI activity and risk\n• What Auri™, the Aurascape AI security coworking agent, found, with the evidence behind each finding and a link to it in the Aurascape console\n• What your Protection and Access policy rules do, and whether a rule already covers a finding\n\nThe plugin only reads data. It never changes a policy, setting or user, and never returns the content of AI conversations, file names or file owners. Requires an Aurascape subscription with the plugin turned on for your organization. Users sign in with their Aurascape account, and every answer follows their Aurascape role within their own organization.",
         "developerName": "Aurascape",
+        "category": "Security",
         "websiteURL": "https://aurascape.ai",
         "supportURL": "https://aurascape.ai/contact/",
         "privacyPolicyURL": "https://aurascape.ai/privacy-policy/",
-        "termsOfServiceURL": "https://aurascape.ai/terms-of-service/",
+        "termsOfServiceURL": "https://aurascape.ai/license-agreement",
         "logo": "./assets/logo.png",
-        "composerIcon": "./assets/logo.png"
+        "composerIcon": "./assets/logo.png",
+        "defaultPrompt": [
+          "Give me this week's AI security briefing.",
+          "What are our riskiest AI apps over the last 30 days, and how is their use trending?",
+          "What critical findings does Auri have open, and does a policy rule already cover the top one?"
+        ]
       }
     }
   }
