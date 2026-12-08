@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aurascape",
+  "version": "1.0.0",
+  "description": "Ask about your organization's AI usage and AI security in Aurascape: risky AI apps, sensitive data exposure, enforcement actions, user activity, and Auri's findings with the policy rules that cover them.",
+  "author": {
+    "name": "Aurascape",
+    "url": "https://aurascape.ai"
+  },
+  "homepage": "https://aurascape.ai",
+  "repository": "https://github.com/Aurascape/aurascape-ai-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "security",
+    "ai-security",
+    "dlp",
+    "shadow-ai",
+    "governance"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Aurascape",
+        "shortDescription": "AI security for your org",
+        "longDescription": "Aurascape secures how people and agents use AI across the enterprise. This plugin answers questions about your organization's AI activity from inside ChatGPT and Codex: which AI apps are riskiest, what sensitive data was sent to AI apps, what policies blocked or warned, and how one user or app is behaving. Every answer comes from your Aurascape organization, read as the signed-in user with that user's Aurascape role. The plugin only reads data; it never changes a policy or setting.",
+        "developerName": "Aurascape",
+        "websiteURL": "https://aurascape.ai",
+        "supportURL": "https://aurascape.ai/contact/",
+        "privacyPolicyURL": "https://aurascape.ai/privacy-policy/",
+        "termsOfServiceURL": "https://aurascape.ai/terms-of-service/",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      }
+    }
+  }
+}

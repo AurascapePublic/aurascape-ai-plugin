@@ -1,0 +1,15 @@
+{
+  "name": "aurascape",
+  "owner": {
+    "name": "Aurascape",
+    "url": "https://aurascape.ai"
+  },
+  "description": "Aurascape's plugin for Claude: AI usage and AI security reports for your organization.",
+  "plugins": [
+    {
+      "name": "aurascape",
+      "source": "./",
+      "description": "Ask about your organization's AI usage and AI security in Aurascape: risky AI apps, sensitive data exposure, enforcement actions, user activity, and Auri's findings with the policy rules that cover them."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "aurascape-plugin-checks",
+  "private": true,
+  "type": "module",
+  "description": "CI checks for the plugin repository; not part of the plugin.",
+  "dependencies": {
+    "fflate": "0.8.3",
+    "yaml": "2.6.1"
+  }
+}

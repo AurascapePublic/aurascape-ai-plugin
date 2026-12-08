@@ -1,0 +1,15 @@
+# Read by ChatGPT and Codex; Claude ignores it. The MCP dependency is what makes the
+# Aurascape tools available to this skill. It must match mcp.json (checked in CI).
+interface:
+  display_name: "Policy review"
+  short_description: "What the Protection and Access rules do"
+  default_prompt: "Use $policy-review to tell me whether our Protection policy blocks source code sent to ChatGPT."
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "aurascape"
+      description: "Aurascape: read-only AI security reports for the signed-in user's organization"
+      transport: "streamable_http"
+      url: "https://plugin.aurascape.io/api/plugin/mcp"

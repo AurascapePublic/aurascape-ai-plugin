@@ -1,0 +1,60 @@
+name: plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Everything sent to this public repository must name nothing internal: the files,
+      # and for this push or pull request the branch, title, description, commit messages
+      # and authors. The concrete deny-list comes from a repository secret.
+      - name: Check for internal references
+        env:
+          PUBLIC_CHECK_DENYLIST_TEXT: ${{ secrets.PUBLIC_CHECK_DENYLIST }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          node scripts/public-check.mjs
+          printf '%s\n%s\n%s\n' "$BRANCH" "$PR_TITLE" "$PR_BODY" | node scripts/public-check.mjs --text -
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then RANGE=HEAD; else RANGE="$BASE..HEAD"; fi
+          git log --format='%an <%ae>%n%cn <%ce>%n%B' $RANGE | node scripts/public-check.mjs --text -
+
+      # Claude: the same checks the plugin directory runs first.
+      - name: Validate for the Claude directory
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate . --profile directory --strict
+
+      # Each skill's agents/openai.yaml MCP dependency against mcp.json and .mcp.json,
+      # and the OpenAI upload's contents.
+      - name: Check the skills and vendor files agree
+        run: |
+          npm ci --prefix scripts
+          node scripts/check.mjs
+
+      # OpenAI: the ZIP uploaded at platform.openai.com/plugins ("With MCP"): the
+      # portable plugin only, checked against OpenAI's submission rules and read back.
+      - name: Build the OpenAI upload
+        run: node scripts/openai-package.mjs aurascape-openai-plugin.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aurascape-openai-plugin
+          path: aurascape-openai-plugin.zip

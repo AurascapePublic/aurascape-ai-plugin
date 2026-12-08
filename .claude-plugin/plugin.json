@@ -1,0 +1,22 @@
+{
+  "name": "aurascape",
+  "displayName": "Aurascape",
+  "version": "1.0.0",
+  "description": "Ask about your organization's AI usage and AI security in Aurascape: risky AI apps, sensitive data exposure, enforcement actions, user activity, and Auri's findings with the policy rules that cover them.",
+  "icon": "./assets/logo.png",
+  "author": {
+    "name": "Aurascape",
+    "url": "https://aurascape.ai"
+  },
+  "homepage": "https://aurascape.ai",
+  "repository": "https://github.com/Aurascape/aurascape-ai-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "security",
+    "ai-security",
+    "dlp",
+    "shadow-ai",
+    "governance"
+  ],
+  "privacyPolicyUrl": "https://aurascape.ai/privacy-policy/"
+}

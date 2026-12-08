@@ -1,0 +1,15 @@
+# Read by ChatGPT and Codex; Claude ignores it. The MCP dependency is what makes the
+# Aurascape tools available to this skill. It must match mcp.json (checked in CI).
+interface:
+  display_name: "Risky AI apps"
+  short_description: "Riskiest AI apps and usage trends"
+  default_prompt: "Use $risky-ai-apps to show our riskiest AI apps this week and how their use is trending."
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "aurascape"
+      description: "Aurascape: read-only AI security reports for the signed-in user's organization"
+      transport: "streamable_http"
+      url: "https://plugin.aurascape.io/api/plugin/mcp"

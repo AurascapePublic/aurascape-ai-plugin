@@ -1,0 +1,6 @@
+#!/bin/sh
+# Turned on with: git config core.hooksPath .githooks
+# The staged files, the branch name and the author must name nothing internal.
+set -e
+node scripts/public-check.mjs --staged
+{ git rev-parse --abbrev-ref HEAD; git var GIT_AUTHOR_IDENT; git var GIT_COMMITTER_IDENT; } | node scripts/public-check.mjs --text -
