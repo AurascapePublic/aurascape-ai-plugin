@@ -14,7 +14,7 @@ The plugin is read-only. It never changes a policy, setting or user, and it neve
 In Claude Code:
 
 ```
-/plugin marketplace add Aurascape/aurascape-ai-plugin
+/plugin marketplace add AurascapePublic/aurascape-ai-plugin
 /plugin install aurascape@aurascape
 ```
 
@@ -49,7 +49,7 @@ Ask in plain language. For example:
 
 ## Help
 
-- **Documentation:** [Use Aurascape in Claude](https://github.com/Aurascape/aurascape-ai-plugin/blob/main/docs/install-and-use.md)
+- **Documentation:** [Use Aurascape in Claude](https://github.com/AurascapePublic/aurascape-ai-plugin/blob/main/docs/install-and-use.md)
 - **Can't connect?** If you see "This connector requires additional permissions", disconnect and reconnect. This happens when Aurascape adds tools to an existing connection.
 - **Support:** support@aurascape.ai or https://aurascape.ai/contact/
 

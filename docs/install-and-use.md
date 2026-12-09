@@ -46,7 +46,7 @@ You can ask about a preset timeframe (the last 7, 30, or 90 days, this month, or
 Run these two commands:
 
 ```
-/plugin marketplace add Aurascape/aurascape-ai-plugin
+/plugin marketplace add AurascapePublic/aurascape-ai-plugin
 /plugin install aurascape@aurascape
 ```
 

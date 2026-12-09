@@ -22,7 +22,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const PUBLIC_HOSTS = new Set(['aurascape.ai', 'www.aurascape.ai', 'plugin.aurascape.io']);
 const PUBLIC_EMAILS = new Set(['support@aurascape.ai']);
-const PUBLIC_REPO = 'aurascape/aurascape-ai-plugin';
+const PUBLIC_REPO = 'aurascapepublic/aurascape-ai-plugin';
 
 // The one exception: the address of the MCP server this release connects to. It may appear only
 // in the files below, and only as this exact URL; the host alone, or any other host like it,
@@ -47,7 +47,7 @@ const RULES = [
     ['Aurascape email other than support', /\b[A-Za-z0-9._%+-]+@aurascape\.(?:ai|io|com)\b/gi, (m) => PUBLIC_EMAILS.has(m.toLowerCase())],
     ['internal link domain', /\b(?:[a-z0-9-]+\.)*(?:slack\.com|atlassian\.net|atlassian\.com|sharepoint\.com|onedrive\.live\.com|1drv\.ms|notion\.so|zoom\.us)\b/gi],
     ['Claude link to a private page', /\bclaude\.ai\/(?:artifact|public\/artifacts|chat|project|code|customize|share)\b/gi],
-    ['link to an Aurascape repository other than this one', /\bgithub\.com\/aurascape\/[A-Za-z0-9_.-]+/gi, (m) => m.toLowerCase().replace(/\.git$/, '').endsWith(PUBLIC_REPO)],
+    ['link to an Aurascape repository other than this one', /\bgithub\.com\/aurascape(?:public)?\/[A-Za-z0-9_.-]+/gi, (m) => m.toLowerCase().replace(/\.git$/, '').endsWith(PUBLIC_REPO)],
     ['ticket key', /\b[A-Z][A-Z\d]{1,9}-\d{1,6}\b/g, (m) => /^(?:SHA|UTF|ISO|RFC|LICENSE|ES|X|CVE|TLS|HTTP|CSS|IEC|AES|RSA|ECDSA|FIPS|IPV|P|H|W3C)-/.test(m)],
 ];
 
