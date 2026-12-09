@@ -1,9 +1,9 @@
 {
   "name": "aurascape",
   "displayName": "Aurascape",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ask Aurascape about your organization's AI usage and risk: risky AI apps, sensitive data exposure, policy enforcement, user activity, and findings from Auri™ with the policy rules that cover them.",
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Aurascape",
     "url": "https://aurascape.ai"

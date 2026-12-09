@@ -1,3 +1,0 @@
-#!/bin/sh
-# The commit message must name nothing internal.
-exec node scripts/public-check.mjs --text "$1"

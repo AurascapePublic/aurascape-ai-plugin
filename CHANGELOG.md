@@ -1,7 +1,12 @@
 # Changelog
 
-Each release raises `version` in `plugin.json` and `.claude-plugin/plugin.json`. OpenAI's
-submission form asks for release notes: copy the release's text from here.
+Each release raises `version` in `.claude-plugin/plugin.json`.
+
+## 1.0.1
+
+- The repository now holds only the plugin: skills, MCP configuration, manifests, the user guide and the logo. No scripts or hooks.
+- The plugin icon moved to `.claude-plugin/icon.png`.
+- No change to the skills, the tools or what the plugin reads.
 
 ## 1.0.0
 

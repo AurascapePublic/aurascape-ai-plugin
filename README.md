@@ -58,35 +58,16 @@ Ask in plain language. For example:
 - Aurascape's privacy policy: https://aurascape.ai/privacy-policy/
 - Use of Aurascape is governed by your organization's license agreement: https://aurascape.ai/license-agreement
 
-## For contributors
-
-### Repository layout
+## About this repository
 
 - `skills/`: the skills, shared by Claude, ChatGPT and Codex. Each skill's `agents/openai.yaml` is read only by ChatGPT and Codex, and declares the Aurascape MCP server the skill needs.
-- `.claude-plugin/` and `.mcp.json`: the Claude plugin and marketplace.
-- `plugin.json` and `mcp.json`: the portable package uploaded to OpenAI.
-- `docs/`: the user guide, [Use Aurascape in Claude](docs/install-and-use.md). `CHANGELOG.md`: release notes for each version. Neither is used by the plugin.
-- `scripts/`: the CI checks. `check.mjs` keeps the files above in agreement, `openai-package.mjs` builds and checks the OpenAI upload (`node scripts/openai-package.mjs`), and `public-check.mjs` checks that nothing internal is committed.
+- `.claude-plugin/`: the Claude plugin, its marketplace entry and its icon. `.mcp.json`: the Aurascape MCP server that Claude connects to.
+- `mcp.json`: the same server, for ChatGPT and Codex.
+- `docs/`: the user guide, [Use Aurascape in Claude](docs/install-and-use.md). `CHANGELOG.md`: release notes for each version. `assets/`: the Aurascape logo.
 
-What each package holds:
+The repository holds no scripts or hooks: installing the plugin copies these files, and Claude reads only the skills, `.mcp.json` and `.claude-plugin/`.
 
-- **Claude:** the repository root is the plugin, so installing it copies every file committed here. Claude uses only the skills, `.mcp.json`, `.claude-plugin/` and the icon in `assets/`; the other files are copied but never run or read.
-- **OpenAI:** only `plugin.json`, `mcp.json`, `skills/`, `assets/` and this README, as `scripts/openai-package.mjs` builds it.
-
-### Contributing
-
-This repository is public, and so is everything sent to it: files, commit messages, branch names and pull request text. Before your first commit, turn on the hooks that run `scripts/public-check.mjs` on each commit and its message:
-
-```
-git config core.hooksPath .githooks
-npm ci --prefix scripts
-```
-
-CI runs the same check on every push and pull request.
-
-### Releasing
-
-Raise `version` in both `plugin.json` and `.claude-plugin/plugin.json` for every release, using semantic versioning (CI fails if the two differ). OpenAI rejects an update whose version is unchanged, and Claude uses the version to tell installed copies that an update exists.
+Each version is published here as one release commit and tag. We don't take pull requests; for questions or problems, contact support@aurascape.ai.
 
 ### License
 
