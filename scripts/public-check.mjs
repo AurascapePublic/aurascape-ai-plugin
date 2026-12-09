@@ -24,6 +24,19 @@ const PUBLIC_HOSTS = new Set(['aurascape.ai', 'www.aurascape.ai', 'plugin.aurasc
 const PUBLIC_EMAILS = new Set(['support@aurascape.ai']);
 const PUBLIC_REPO = 'aurascape/aurascape-ai-plugin';
 
+// The one exception: the address of the MCP server this release connects to. It may appear only
+// in the files below, and only as this exact URL; the host alone, or any other host like it,
+// still fails. Remove the exception when the release moves to plugin.aurascape.io.
+const ALLOWED_URL = 'https://plugin.stg.aurascape.io/api/plugin/mcp';
+const ALLOWED_URL_FILES = [
+    /^\.mcp\.json$/,                         // the Claude plugin's MCP configuration
+    /^mcp\.json$/,                            // the portable package's MCP configuration
+    /^skills\/[^/]+\/agents\/openai\.yaml$/,   // the MCP server each skill declares
+    /^README\.md$/,                           // "What the plugin runs, sends and stores"
+    /^docs\/[^/]+\.md$/,                      // the user guide, where a connector needs the URL
+    /^scripts\/public-check\.mjs$/,           // this file
+];
+
 // [rule, regex, optional filter returning true when a match is allowed]
 const RULES = [
     ['cloud account ID (12 digits)', /(?<![\w.-])\d{12}(?![\w.-])/g],
@@ -53,8 +66,9 @@ function denyList() {
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const BINARY = /\.(?:png|jpe?g|gif|webp|ico|zip|pdf)$/i;
 
-function scan(name, text, rules, findings) {
+function scan(name, text, rules, findings, allowUrl = false) {
     text.split('\n').forEach((line, i) => {
+        if (allowUrl) line = line.split(ALLOWED_URL).join('');
         for (const [rule, re, allowed] of rules) {
             for (const m of line.matchAll(re)) {
                 if (!allowed?.(m[0])) findings.push(`${name}:${i + 1}: ${rule}`);
@@ -79,7 +93,7 @@ if (args[0] === '--text') {
         scan(`${file} (path)`, file, rules, findings);
         if (BINARY.test(file)) continue; // images: check by eye
         const text = staged ? git('show', `:${file}`) : readFileSync(file, 'utf8');
-        scan(file, text, rules, findings);
+        scan(file, text, rules, findings, ALLOWED_URL_FILES.some((re) => re.test(file)));
     }
 }
 

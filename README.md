@@ -41,7 +41,7 @@ Ask in plain language. For example:
 ## What the plugin runs, sends and stores
 
 - **Runs:** nothing on your machine. The plugin is skills (instructions for the assistant) and one remote MCP server run by Aurascape.
-- **Connects to:** Aurascape's MCP server, `https://plugin.aurascape.io/api/plugin/mcp`, over HTTPS, and nothing else. When you first sign in you name your Aurascape organization; the connection stays bound to it.
+- **Connects to:** Aurascape's MCP server, `https://plugin.stg.aurascape.io/api/plugin/mcp`, over HTTPS, and nothing else. When you first sign in you name your Aurascape organization; the connection stays bound to it.
 - **Sends:** the arguments of each tool call, such as a time period, a limit or a data category. It never sends your conversation with the assistant.
 - **Returns:** counts and summaries from your Aurascape organization, read as you, with your Aurascape role: reports, Auri's findings with when and where each was seen, and policy rules by name, action, apps and data. Conversation content, file names and file owners are never returned, nor which users or groups a policy rule names. Auri's one-line suggestion and impact reason, model-written text checked on the server, are returned only to a role that can view conversation content in the console. User IDs are tokenized when your role cannot see identities.
 - **Changes:** nothing. Every tool is read-only.
@@ -49,7 +49,7 @@ Ask in plain language. For example:
 
 ## Help
 
-- **Documentation:** [Use Aurascape in Claude, ChatGPT and Codex](https://github.com/Aurascape/aurascape-ai-plugin/blob/main/docs/install-and-use.md)
+- **Documentation:** [Use Aurascape in Claude](https://github.com/Aurascape/aurascape-ai-plugin/blob/main/docs/install-and-use.md)
 - **Can't connect?** If you see "This connector requires additional permissions", disconnect and reconnect. This happens when Aurascape adds tools to an existing connection.
 - **Support:** support@aurascape.ai or https://aurascape.ai/contact/
 
@@ -65,7 +65,7 @@ Ask in plain language. For example:
 - `skills/`: the skills, shared by Claude, ChatGPT and Codex. Each skill's `agents/openai.yaml` is read only by ChatGPT and Codex, and declares the Aurascape MCP server the skill needs.
 - `.claude-plugin/` and `.mcp.json`: the Claude plugin and marketplace.
 - `plugin.json` and `mcp.json`: the portable package uploaded to OpenAI.
-- `docs/`: the user guide, [Use Aurascape in Claude, ChatGPT and Codex](docs/install-and-use.md). `CHANGELOG.md`: release notes for each version. Neither is used by the plugin.
+- `docs/`: the user guide, [Use Aurascape in Claude](docs/install-and-use.md). `CHANGELOG.md`: release notes for each version. Neither is used by the plugin.
 - `scripts/`: the CI checks. `check.mjs` keeps the files above in agreement, `openai-package.mjs` builds and checks the OpenAI upload (`node scripts/openai-package.mjs`), and `public-check.mjs` checks that nothing internal is committed.
 
 What each package holds:

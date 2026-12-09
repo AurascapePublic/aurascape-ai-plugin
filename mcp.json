@@ -3,7 +3,7 @@
   "mcpServers": {
     "aurascape": {
       "type": "streamable-http",
-      "url": "https://plugin.aurascape.io/api/plugin/mcp",
+      "url": "https://plugin.stg.aurascape.io/api/plugin/mcp",
       "extensions": {
         "com.openai": {
           "auth": { "type": "oauth", "client": { "mode": "cimd" } }

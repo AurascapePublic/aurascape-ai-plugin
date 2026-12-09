@@ -12,4 +12,4 @@ dependencies:
       value: "aurascape"
       description: "Aurascape: read-only AI security reports for the signed-in user's organization"
       transport: "streamable_http"
-      url: "https://plugin.aurascape.io/api/plugin/mcp"
+      url: "https://plugin.stg.aurascape.io/api/plugin/mcp"

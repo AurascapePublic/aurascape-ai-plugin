@@ -2,7 +2,7 @@
   "mcpServers": {
     "aurascape": {
       "type": "http",
-      "url": "https://plugin.aurascape.io/api/plugin/mcp"
+      "url": "https://plugin.stg.aurascape.io/api/plugin/mcp"
     }
   }
 }
