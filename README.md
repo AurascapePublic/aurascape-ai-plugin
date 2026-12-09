@@ -62,7 +62,6 @@ Ask in plain language. For example:
 
 - `skills/`: the skills, shared by Claude, ChatGPT and Codex. Each skill's `agents/openai.yaml` is read only by ChatGPT and Codex, and declares the Aurascape MCP server the skill needs.
 - `.claude-plugin/`: the Claude plugin, its marketplace entry and its icon. `.mcp.json`: the Aurascape MCP server that Claude connects to.
-- `mcp.json`: the same server, for ChatGPT and Codex.
 - `docs/`: the user guide, [Use Aurascape in Claude](docs/install-and-use.md). `CHANGELOG.md`: release notes for each version. `assets/`: the Aurascape logo.
 
 The repository holds no scripts or hooks: installing the plugin copies these files, and Claude reads only the skills, `.mcp.json` and `.claude-plugin/`.

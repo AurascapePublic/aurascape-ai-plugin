@@ -2,10 +2,15 @@
 
 Each release raises `version` in `.claude-plugin/plugin.json`.
 
+## 1.0.2
+
+- The MCP configuration for other tools is no longer in this repository. Claude connects through `.mcp.json`, unchanged.
+- No change to the skills, the tools or what the plugin reads.
+
 ## 1.0.1
 
 - The repository now holds only the plugin: skills, MCP configuration, manifests, the user guide and the logo. No scripts or hooks.
-- The plugin icon moved to `.claude-plugin/icon.png`.
+- Moved the icon.
 - No change to the skills, the tools or what the plugin reads.
 
 ## 1.0.0
